@@ -20,11 +20,27 @@ public class LocalPlayerMixin {
     private void onTick(CallbackInfo ci) {
         LocalPlayer player = (LocalPlayer) (Object) this;
         FlightController.tick();
+        com.lowgravity.client.RollController.tick();
+        
+        // 飞行状态下强制刷新碰撞箱尺寸（因为 roll 角度每帧都在变化）
+        if (player.isFallFlying()) {
+            player.refreshDimensions();
+        }
         
         // 如果满足条件，设置玩家为飞行状态
         if (FlightController.shouldActivateFlight() && !player.isFallFlying()) {
             // 触发鞘翅飞行状态
             player.startFallFlying();
+        }
+        
+        // 如果玩家骑乘实体（坐垫、船等）且处于飞行状态，强制取消飞行
+        if (player.isPassenger() && player.isFallFlying()) {
+            player.stopFallFlying();
+        }
+        
+        // 如果玩家在创造模式飞行状态下误触发鞘翅飞行，强制取消
+        if (player.getAbilities().flying && player.isFallFlying()) {
+            player.stopFallFlying();
         }
     }
 }

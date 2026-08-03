@@ -1,8 +1,0 @@
-#v2
-1
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/LowGravity/src/main/java/com/lowgravity/mixin/BankingMixin.java	0	0	text
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/LowGravity/src/main/java/com/lowgravity/client/FlightController.java	0	0	text
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/LowGravity/src/main/java/com/lowgravity/mixin/LocalPlayerMixin.java	0	0	text
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/LowGravity/src/main/java/com/lowgravity/LowGravity.java	0	0	text
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/LowGravity/build.gradle	0	8	text
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/LowGravity/gradle.properties	126	0	text

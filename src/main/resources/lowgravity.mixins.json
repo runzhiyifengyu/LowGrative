@@ -5,7 +5,12 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "lowgravity.refmap.json",
   "client": [
-    "LocalPlayerMixin"
+    "LocalPlayerMixin",
+    "LevelRendererMixin"
+  ],
+  "mixins": [
+    "EntityDimensionsMixin",
+    "LivingEntityTravelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
