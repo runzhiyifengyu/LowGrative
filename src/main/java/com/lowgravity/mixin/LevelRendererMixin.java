@@ -3,6 +3,7 @@ package com.lowgravity.mixin;
 import com.lowgravity.client.OBBRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
@@ -33,14 +34,13 @@ public class LevelRendererMixin {
      * 在渲染世界后追加 OBB 渲染
      */
     @Inject(method = "renderLevel", at = @At("TAIL"))
-    private void renderOBBDebug(PoseStack poseStack,
-                                float partialTick,
-                                long finishNanoTime,
+    private void renderOBBDebug(DeltaTracker deltaTracker,
                                 boolean renderBlockOutline,
                                 Camera camera,
                                 GameRenderer gameRenderer,
                                 LightTexture lightTexture,
                                 Matrix4f projectionMatrix,
+                                Matrix4f modelViewMatrix,
                                 CallbackInfo ci) {
         // 只在调试模式下渲染
         if (!minecraft.getEntityRenderDispatcher().shouldRenderHitBoxes()) return;
@@ -51,7 +51,7 @@ public class LevelRendererMixin {
         Vec3 cameraPos = camera.getPosition();
         MultiBufferSource.BufferSource bufferSource = minecraft.renderBuffers().bufferSource();
 
-        OBBRenderer.renderOBB(poseStack, bufferSource, player, cameraPos);
+        OBBRenderer.renderOBB(new PoseStack(), bufferSource, player, cameraPos);
         bufferSource.endBatch();
     }
 }
