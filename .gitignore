@@ -1,3 +1,6 @@
+### CodeAssist ###
+.platform/
+
 ### Gradle ###
 .gradle
 build/
