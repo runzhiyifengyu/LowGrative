@@ -3,9 +3,7 @@ package com.lowgravity.client;
 import com.lowgravity.client.OBBCollision.OBBData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.phys.Vec3;
@@ -32,11 +30,8 @@ public class OBBRenderer {
         // 计算 OBB 的 8 个顶点
         Vec3[] corners = calculateOBBCorners(obb);
 
-        // 转换到相机坐标系
-        Vec3 offset = obb.center.subtract(cameraPos);
-
-        poseStack.pushPose();
-        poseStack.translate(offset.x, offset.y, offset.z);
+        // 转换为相机坐标系（仅减一次 cameraPos）
+        Vec3 offset = cameraPos;
 
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.lines());
         Matrix4f matrix = poseStack.last().pose();
@@ -62,7 +57,7 @@ public class OBBRenderer {
         drawLine(consumer, matrix, corners[2], corners[6], r, g, b, a, offset);
         drawLine(consumer, matrix, corners[3], corners[7], r, g, b, a, offset);
 
-        poseStack.popPose();
+        // 不再需要 pushPose/popPose，顶点已直接转为相机坐标
     }
 
     /**

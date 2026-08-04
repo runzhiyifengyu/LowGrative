@@ -87,7 +87,8 @@ public class FlightController {
         
         if (level.dimension() == Level.OVERWORLD && player.getY() > 8000) {
             inValidDimension = true;
-        } else if (level.dimension().location().toString().equals("rocketnautics:deep_space")) {
+        } else if (level.dimension().location().equals(
+                net.minecraft.resources.ResourceLocation.parse("rocketnautics:deep_space"))) {
             inValidDimension = true;
         }
         
@@ -105,9 +106,14 @@ public class FlightController {
         } else {
             // 玩家不在地面上，检查时间
             long currentTime = level.getGameTime();
+            // 若从未记录过落地时间（如进入维度时就在空中），以当前时间为基准，
+            // 避免 lastOnGroundTime=0 导致飞行永远无法触发
+            if (lastOnGroundTime == 0) {
+                lastOnGroundTime = currentTime;
+            }
             long timeSinceLastGround = currentTime - lastOnGroundTime;
             
-            if (lastOnGroundTime > 0 && timeSinceLastGround >= THRESHOLD_TICKS) {
+            if (timeSinceLastGround >= THRESHOLD_TICKS) {
                 shouldFly = true;
             }
         }

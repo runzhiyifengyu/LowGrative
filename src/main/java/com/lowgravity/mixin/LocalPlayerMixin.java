@@ -22,9 +22,15 @@ public class LocalPlayerMixin {
         FlightController.tick();
         com.lowgravity.client.RollController.tick();
         
-        // 飞行状态下强制刷新碰撞箱尺寸（因为 roll 角度每帧都在变化）
+        // 飞行状态下碰撞箱尺寸随 roll 角变化，但仅在尺寸真正变化时才刷新，
+        // 避免每 tick 调用重量级的 refreshDimensions()（会重建 AABB 并触发碰撞重检）
         if (player.isFallFlying()) {
-            player.refreshDimensions();
+            net.minecraft.world.entity.EntityDimensions dims =
+                    player.getDimensions(player.getPose());
+            if (Math.abs(player.getBbWidth() - dims.width) > 0.001f
+                    || Math.abs(player.getBbHeight() - dims.height) > 0.001f) {
+                player.refreshDimensions();
+            }
         }
         
         // 如果满足条件，设置玩家为飞行状态

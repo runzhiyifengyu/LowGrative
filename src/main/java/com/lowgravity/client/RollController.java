@@ -42,9 +42,9 @@ public class RollController {
         float yawRad = (float) Math.toRadians(player.getYRot());
 
         // 将速度投影到玩家的局部左右轴（水平方向）
-        // 右轴 = (cos(yaw), 0, sin(yaw)) 对应 Minecraft 朝向
+        // 右向量 = (cos(yaw), 0, -sin(yaw))（Minecraft 坐标系：yaw=0 朝 -Z，右侧为 +X）
         double rightX = Math.cos(yawRad);
-        double rightZ = Math.sin(yawRad);
+        double rightZ = -Math.sin(yawRad);
         double lateralSpeed = velocity.x * rightX + velocity.z * rightZ;
 
         // 根据横向速度计算目标 roll 角度

@@ -29,7 +29,11 @@ public class OBBCollision {
     public static boolean checkOBBCollision(Vec3 center, Vec3 axisX, Vec3 axisY, Vec3 axisZ, 
                                            Vec3 halfExtents, Level level, LocalPlayer player) {
         // 计算 OBB 覆盖的 AABB 范围，用于快速剔除
-        double maxRadius = Math.max(Math.max(halfExtents.x, halfExtents.y), halfExtents.z);
+        // 角点到中心的距离是对角线长度 sqrt(hx²+hy²+hz²)，必须用它作为搜索半径
+        double hx = halfExtents.x;
+        double hy = halfExtents.y;
+        double hz = halfExtents.z;
+        double maxRadius = Math.sqrt(hx * hx + hy * hy + hz * hz);
         AABB searchBox = new AABB(
             center.x - maxRadius, center.y - maxRadius, center.z - maxRadius,
             center.x + maxRadius, center.y + maxRadius, center.z + maxRadius
@@ -171,9 +175,9 @@ public class OBBCollision {
     public static OBBData calculatePlayerOBB(LocalPlayer player, float pitch, float yaw, float roll) {
         Vec3 center = player.position().add(0, player.getBbHeight() * 0.5, 0);
         
-        // 玩家的原始尺寸（飞行姿态）
-        double width = 0.6;
-        double height = 1.8;
+        // 使用玩家当前实际碰撞箱尺寸，与动态 AABB 保持一致
+        double width = player.getBbWidth();
+        double height = player.getBbHeight();
         double depth = 0.6;
         
         Vec3 halfExtents = new Vec3(width * 0.5, height * 0.5, depth * 0.5);
