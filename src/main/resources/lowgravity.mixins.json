@@ -8,7 +8,8 @@
     "LocalPlayerMixin",
     "LevelRendererMixin",
     "EntityDimensionsMixin",
-    "LivingEntityTravelMixin"
+    "LivingEntityTravelMixin",
+    "PlayerRendererRollMixin"
   ],
   "injectors": {
     "defaultRequire": 1

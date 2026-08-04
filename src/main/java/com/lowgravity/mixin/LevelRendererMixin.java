@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -48,10 +47,9 @@ public class LevelRendererMixin {
         LocalPlayer player = minecraft.player;
         if (player == null || !player.isFallFlying()) return;
 
-        Vec3 cameraPos = camera.getPosition();
         MultiBufferSource.BufferSource bufferSource = minecraft.renderBuffers().bufferSource();
 
-        OBBRenderer.renderOBB(new PoseStack(), bufferSource, player, cameraPos);
+        OBBRenderer.renderOBB(new PoseStack(), bufferSource, player);
         bufferSource.endBatch();
     }
 }
