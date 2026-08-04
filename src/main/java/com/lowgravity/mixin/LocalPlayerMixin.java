@@ -27,8 +27,8 @@ public class LocalPlayerMixin {
         if (player.isFallFlying()) {
             net.minecraft.world.entity.EntityDimensions dims =
                     player.getDimensions(player.getPose());
-            if (Math.abs(player.getBbWidth() - dims.width) > 0.001f
-                    || Math.abs(player.getBbHeight() - dims.height) > 0.001f) {
+            if (Math.abs(player.getBbWidth() - dims.width()) > 0.001f
+                    || Math.abs(player.getBbHeight() - dims.height()) > 0.001f) {
                 player.refreshDimensions();
             }
         }
