@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "LowGravity",
+      "name": "LowGravity",
+      "root": "",
+      "buildSystem": "native",
+      "settings": {},
+      "modules": [
+        {
+          "id": "main",
+          "name": "main",
+          "dir": "src/main"
+        }
+      ],
+      "libraries": []
+    }
+  ]
+}
